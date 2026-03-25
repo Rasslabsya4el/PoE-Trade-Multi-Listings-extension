@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE Trade Multi Listings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">PoE Trade</p>
+        <h1>Multi Listings</h1>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn" type="button">Refresh</button>
+        <button id="loadAllBtn" class="btn secondary" type="button">Load All</button>
+      </div>
+    </header>
+
+    <section class="status-card">
+      <div class="status-row">
+        <span id="statusPill" class="status-pill idle">Waiting</span>
+        <span id="updatedAt" class="updated-at">--:--:--</span>
+      </div>
+      <p id="statusMessage" class="status-message">
+        Open a PoE Trade search results page and keep the popup open to refresh the scan.
+      </p>
+    </section>
+
+    <section class="summary-grid" aria-label="Summary">
+      <article class="summary-card">
+        <span class="summary-label">Loaded listings</span>
+        <strong id="totalListings" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Unique sellers</span>
+        <strong id="uniqueSellers" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Duplicate sellers</span>
+        <strong id="duplicateSellers" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Duplicate lots</span>
+        <strong id="duplicateLots" class="summary-value">0</strong>
+      </article>
+    </section>
+
+    <section class="list-section">
+      <div class="section-head">
+        <span class="section-title">Sellers with more than one lot</span>
+        <span id="sellerCountBadge" class="section-count">0</span>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        No duplicate sellers in the currently loaded results.
+      </div>
+
+      <div id="sellerList" class="seller-list" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

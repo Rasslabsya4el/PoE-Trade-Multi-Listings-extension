@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "PoE Trade Multi Listings",
+  "short_name": "PoE Multi Listings",
+  "description": "Find duplicate PoE Trade sellers, normalize prices to chaos, and jump to the cheapest listing.",
+  "version": "1.1.0",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://poe.ninja/*",
+    "https://www.pathofexile.com/trade/*",
+    "https://pathofexile.com/trade/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PoE Trade Multi Listings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pathofexile.com/trade/*",
+        "https://pathofexile.com/trade/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
